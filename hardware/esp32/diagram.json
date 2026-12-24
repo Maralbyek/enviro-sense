@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "author": "CDE2243 Internet of Things",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "mcu", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -126.1, "left": -38.6, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -172.5,
+      "left": 196.2,
+      "attrs": { "temperature": "26", "humidity": "65" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 243.95,
+      "left": 144,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": 169.2,
+      "left": 234.2,
+      "attrs": { "color": "red", "label": "ALARM" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 263.15,
+      "left": 211.2,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": 169.2,
+      "left": 291.8,
+      "attrs": { "color": "limegreen", "label": "TX" }
+    }
+  ],
+  "connections": [
+    [ "mcu:TX", "$serialMonitor:RX", "", [] ],
+    [ "mcu:RX", "$serialMonitor:TX", "", [] ],
+    [ "pot1:VCC", "mcu:3V3", "cyan", [ "h-0.8", "v38.4", "h-19.2", "v48" ] ],
+    [ "pot1:SIG", "mcu:35", "orange", [ "v28.8", "h-19.6", "v105.6" ] ],
+    [ "pot1:GND", "mcu:GND.1", "black", [ "v19.2", "h-19.2", "v192" ] ],
+    [ "dht1:VCC", "mcu:3V3", "red", [ "v48", "h-211.2", "v38.4" ] ],
+    [ "dht1:SDA", "mcu:4", "blue", [ "v48", "h0.1", "v153.6" ] ],
+    [ "dht1:GND", "mcu:GND.2", "black", [ "v48", "v38.4" ] ],
+    [ "mcu:25", "r1:1", "red", [ "h-23.81", "v144" ] ],
+    [ "r1:2", "led_red:A", "red", [] ],
+    [ "led_red:C", "mcu:GND.3", "black", [ "h-38", "v-144" ] ],
+    [ "mcu:26", "r2:1", "green", [ "h-14.21", "v153.6" ] ],
+    [ "r2:2", "led_green:A", "green", [] ],
+    [ "led_green:C", "mcu:GND.3", "black", [ "h-24.6", "v-134.4", "h-167", "v9.6" ] ]
+  ],
+  "dependencies": {}
+}

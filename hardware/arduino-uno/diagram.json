@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "author": "CDE2243 Internet of Things",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-arduino-uno", "id": "mcu", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -145.3, "left": -67.4, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -172.5,
+      "left": 177,
+      "attrs": { "temperature": "26", "humidity": "65" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 138.35,
+      "left": 297.6,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": 159.6,
+      "left": 311,
+      "attrs": { "color": "red", "label": "ALARM" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 138.35,
+      "left": 393.6,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": 169.2,
+      "left": 407,
+      "attrs": { "color": "limegreen", "label": "TX" }
+    }
+  ],
+  "connections": [
+    [ "pot1:VCC", "mcu:5V", "red", [ "h-0.8", "v288", "h172.8", "h6.4" ] ],
+    [ "pot1:SIG", "mcu:A1", "orange", [ "v33.1", "h-0.4", "v264.5", "h236.7" ] ],
+    [ "pot1:GND", "mcu:GND.1", "black", [ "v52.3", "h146.5" ] ],
+    [
+      "dht1:VCC",
+      "mcu:5V",
+      "red",
+      [ "v19.2", "h-38.4", "v-115.2", "h-230.4", "v393.6", "h240", "v-38.4", "h-3.2" ]
+    ],
+    [ "dht1:SDA", "mcu:2", "blue", [ "v28.8", "h28.9", "h6.1" ] ],
+    [ "dht1:GND", "mcu:GND.2", "black", [ "v19.2", "h288", "v288", "h-339.3" ] ],
+    [ "mcu:9", "r1:1", "red", [ "v-18.6", "h134.6" ] ],
+    [ "r1:2", "led_red:A", "red", [ "h27.6", "v76.8", "h-19.2" ] ],
+    [ "led_red:C", "mcu:GND.3", "black", [ "v28.8", "h-143.6", "v-28.8", "h-3.4" ] ],
+    [ "mcu:8", "r2:1", "green", [ "v-28.2", "h220.6" ] ],
+    [ "r2:2", "led_green:A", "green", [ "h37.2", "v76.8", "h-19.2" ] ],
+    [ "led_green:C", "mcu:GND.3", "black", [ "v28.8", "h-243" ] ]
+  ],
+  "dependencies": {}
+}
