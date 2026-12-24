@@ -1,19 +1,15 @@
 /*
-  CDE2243 Internet of Things - Assignment (CLO2)
-  Virtual IoT Architecture-Technology Verification Challenge
   Smart-Building Environmental Monitoring and Energy Awareness System - room node
 */
 
 #include <DHT.h>
 #include <string.h>
 
-// ===================== 1. YOUR PARAMETERS =====================
 const char* STUDENT_ID4 = "2280";
 const float T_TH = 26.0;
 const float HYST = 0.5;
 const unsigned long T_INTERVAL_S = 20;
 
-// ===================== 2. TEST MODE =====================
 #define MODE_ADC      1
 #define MODE_PERIODIC 2
 #define MODE_EVENT    3
@@ -22,7 +18,6 @@ const unsigned long T_INTERVAL_S = 20;
 #define MODE MODE_PERIODIC
 #endif
 
-// ===================== 3. BOARD SETTINGS =====================
 #if defined(ESP32)
 const char* BOARD = "ESP32";
 const int PIN_POT = 35, PIN_DHT = 4, PIN_RED = 25, PIN_GREEN = 26;
@@ -35,13 +30,11 @@ const float VREF = 5.0;
 const int ADC_MAX = 1023;
 #endif
 
-// Analogue sensor model: V = 0.5 + 0.01 * T
 const float SENSOR_V0 = 0.5;
 const float SENSOR_SLOPE = 0.01;
 
 DHT dht(PIN_DHT, DHT22);
 
-// ===================== TODO A: ADC CONVERSION =====================
 float codeToVolts(int code) {
   return (float)code * VREF / ADC_MAX;
 }
@@ -50,7 +43,6 @@ float voltsToTemp(float v) {
   return (v - SENSOR_V0) / SENSOR_SLOPE;
 }
 
-// ===================== TODO B: ALARM WITH HYSTERESIS =====================
 bool updateAlarm(bool alarmOn, float t) {
   if (t >= T_TH) {
     return true;
@@ -63,7 +55,6 @@ bool updateAlarm(bool alarmOn, float t) {
   }
 }
 
-// ===================== TODO C: JSON PAYLOAD =====================
 void buildPayload(char* out, size_t n, float t, float h) {
   char tbuf[10], hbuf[10];
 
@@ -75,7 +66,6 @@ void buildPayload(char* out, size_t n, float t, float h) {
            STUDENT_ID4, tbuf, hbuf, T_INTERVAL_S);
 }
 
-// ===================== FIXED CODE BELOW =====================
 void printTime() {
   unsigned long ms = millis();
 
